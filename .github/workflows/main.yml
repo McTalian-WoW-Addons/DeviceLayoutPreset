@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - ([0-9]+)?(.{([0-9]+),x}).x # 1.x, 1.2.x, 1.x.x
 
 permissions: {}
 
@@ -16,7 +15,7 @@ jobs:
       pull-requests: write
       issues: write
     # trunk-ignore(pinact/unpinned-action)
-    uses: McTalian-WoW-Addons/wow-build-tools/.github/workflows/ci.yml@v1
+    uses: McTalian-WoW-Addons/wow-build-tools/.github/workflows/ci.yml@v2
     with:
       addon-name: DeviceLayoutPreset
       rockspec-name: devicelayoutpreset-1-1.rockspec
