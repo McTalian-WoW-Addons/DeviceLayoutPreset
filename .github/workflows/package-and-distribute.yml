@@ -16,4 +16,5 @@ jobs:
     with:
       addon-name: DeviceLayoutPreset
       avatar-url: https://raw.githubusercontent.com/McTalian-WoW-Addons/DeviceLayoutPreset/refs/heads/main/DLP_logo.png
+      per-channel-jobs: true
     secrets: inherit
