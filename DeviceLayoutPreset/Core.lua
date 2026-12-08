@@ -194,11 +194,16 @@ function DLP:EDIT_MODE_LAYOUTS_UPDATED(bucketedArgs)
 		self.db.char.specs.overrides[specId] = SPEC_DEFAULT
 		desired = SPEC_DEFAULT
 	end
+	layouts = EditModeManagerFrame:GetLayouts()
+	if desired ~= SPEC_DEFAULT and (desired <= DEVICE_DEFAULT or desired > #layouts) then
+		self:Print(G_DLP.L["ERROR_LAYOUT_INVALID"])
+		self.db.char.specs.overrides[specId] = SPEC_DEFAULT
+		desired = SPEC_DEFAULT
+	end
 	if desired == SPEC_DEFAULT then
 		desired = self.db.global.presetIndexOnLogin
 		layoutType = G_DLP.L["LAYOUT_TYPE_DEVICE"]
 	end
-	layouts = EditModeManagerFrame:GetLayouts()
 	if desired <= DEVICE_DEFAULT or desired > #layouts then
 		self:Print(G_DLP.L["ERROR_LAYOUT_INVALID"])
 		self.db.global.presetIndexOnLogin = DEVICE_DEFAULT
