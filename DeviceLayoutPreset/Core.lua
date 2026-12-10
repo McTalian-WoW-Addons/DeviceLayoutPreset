@@ -206,7 +206,8 @@ function DLP:EDIT_MODE_LAYOUTS_UPDATED(bucketedArgs)
 	end
 	if desired <= DEVICE_DEFAULT or desired > #layouts then
 		self:Print(G_DLP.L["ERROR_LAYOUT_INVALID"])
-		self.db.global.presetIndexOnLogin = DEVICE_DEFAULT
+		-- Save the active layout so the default preset drop-down is not blank
+		self.db.global.presetIndexOnLogin = layoutInfo.activeLayout
 	elseif layoutInfo.activeLayout ~= desired then
 		EditModeManagerFrame:SelectLayout(desired)
 		self:Printf(G_DLP.L["SUCCESS_LOADED_LAYOUT"], layoutType, layouts[desired].layoutName)
