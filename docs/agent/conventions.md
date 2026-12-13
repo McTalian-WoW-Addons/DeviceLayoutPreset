@@ -26,9 +26,13 @@
 
 - All user-facing text goes through `G_DLP.L["KEY"]`, sourced from
   `DeviceLayoutPreset/locale/enUS.lua` via `AceLocale-3.0`.
-- New keys are added under the current `--#region <version range>` block in
-  `enUS.lua`; other locale files (`deDE.lua`, `esES.lua`, etc.) pick up matching
-  commented-out entries via the i18n tooling.
+- New keys go under `--#region @project-version@` at the top of `enUS.lua`
+  (add the block if absent, above the newest version region). Never use
+  `--#region next`. The release replaces the token with the tag and a follow-up
+  `chore(locale): write back vX.Y.Z locale keys` commit moves the keys under
+  their version region; do not do that by hand. Do not rename or edit existing
+  keys. Other locale files (`deDE.lua`, etc.) pick up matching commented-out
+  entries via the i18n tooling.
 - Run `make i18n_check` before committing new/changed keys; `make i18n_fmt` to
   reorganize locale files.
 
